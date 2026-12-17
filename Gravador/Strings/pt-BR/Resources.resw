@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="TituloApp" xml:space="preserve">
+    <value>Gravador</value>
+  </data>
+  <data name="sbiTela.Text" xml:space="preserve">
+    <value>Tela</value>
+  </data>
+  <data name="sbiAudio.Text" xml:space="preserve">
+    <value>Áudio do computador</value>
+  </data>
+  <data name="txbSecaoArea.Text" xml:space="preserve">
+    <value>Área</value>
+  </data>
+  <data name="scdArea.Header" xml:space="preserve">
+    <value>Área de gravação</value>
+  </data>
+  <data name="btnSelecionarArea.Content" xml:space="preserve">
+    <value>Selecionar área</value>
+  </data>
+  <data name="btnTelaInteira.Content" xml:space="preserve">
+    <value>Tela inteira</value>
+  </data>
+  <data name="txbSecaoSom.Text" xml:space="preserve">
+    <value>Som</value>
+  </data>
+  <data name="scdMicrofone.Header" xml:space="preserve">
+    <value>Microfone</value>
+  </data>
+  <data name="scdMicrofone.Description" xml:space="preserve">
+    <value>Grava a sua voz junto com o vídeo</value>
+  </data>
+  <data name="cbxMicrofone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Dispositivo do microfone</value>
+  </data>
+  <data name="tgsMicrofone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Gravar o microfone</value>
+  </data>
+  <data name="scdSomComputador.Header" xml:space="preserve">
+    <value>Som do computador</value>
+  </data>
+  <data name="scdSomComputador.Description" xml:space="preserve">
+    <value>Grava o que sai no alto-falante ou fone</value>
+  </data>
+  <data name="cbxSaidaVideo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Dispositivo de saída de som</value>
+  </data>
+  <data name="tgsSomComputador.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Gravar o som do computador</value>
+  </data>
+  <data name="txbSecaoVideo.Text" xml:space="preserve">
+    <value>Vídeo</value>
+  </data>
+  <data name="scdCursor.Header" xml:space="preserve">
+    <value>Mostrar o cursor do mouse</value>
+  </data>
+  <data name="tgsCursor.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Mostrar o cursor do mouse</value>
+  </data>
+  <data name="scdFps.Header" xml:space="preserve">
+    <value>Quadros por segundo</value>
+  </data>
+  <data name="scdFps.Description" xml:space="preserve">
+    <value>Mais quadros deixam o movimento mais suave e o arquivo maior</value>
+  </data>
+  <data name="cbxFps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Quadros por segundo</value>
+  </data>
+  <data name="scdQualidade.Header" xml:space="preserve">
+    <value>Qualidade do vídeo</value>
+  </data>
+  <data name="cbxQualidade.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Qualidade do vídeo</value>
+  </data>
+  <data name="cbiQualidadeBaixa.Content" xml:space="preserve">
+    <value>Baixa</value>
+  </data>
+  <data name="cbiQualidadeMedia.Content" xml:space="preserve">
+    <value>Média</value>
+  </data>
+  <data name="cbiQualidadeAlta.Content" xml:space="preserve">
+    <value>Alta</value>
+  </data>
+  <data name="scdMinimizar.Header" xml:space="preserve">
+    <value>Minimizar ao gravar</value>
+  </data>
+  <data name="scdMinimizar.Description" xml:space="preserve">
+    <value>A janela do Gravador nunca aparece no vídeo; use F2 para parar</value>
+  </data>
+  <data name="tgsMinimizar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Minimizar ao gravar</value>
+  </data>
+  <data name="scdPastaVideos.Header" xml:space="preserve">
+    <value>Pasta dos vídeos</value>
+  </data>
+  <data name="btnTrocarPasta.Content" xml:space="preserve">
+    <value>Trocar</value>
+  </data>
+  <data name="btnAbrirPasta.Content" xml:space="preserve">
+    <value>Abrir</value>
+  </data>
+  <data name="txbSecaoAudio.Text" xml:space="preserve">
+    <value>Áudio do computador (MP3)</value>
+  </data>
+  <data name="scdSaidaAudio.Header" xml:space="preserve">
+    <value>Dispositivo de saída</value>
+  </data>
+  <data name="scdSaidaAudio.Description" xml:space="preserve">
+    <value>Grava tudo o que toca neste alto-falante ou fone</value>
+  </data>
+  <data name="cbxSaidaAudio.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Dispositivo de saída</value>
+  </data>
+  <data name="scdBitrate.Header" xml:space="preserve">
+    <value>Qualidade do MP3</value>
+  </data>
+  <data name="cbxBitrate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Qualidade do MP3</value>
+  </data>
+  <data name="scdPastaAudios.Header" xml:space="preserve">
+    <value>Pasta dos áudios</value>
+  </data>
+  <data name="txbGravar.Text" xml:space="preserve">
+    <value>Gravar</value>
+  </data>
+  <data name="txbParar.Text" xml:space="preserve">
+    <value>Parar</value>
+  </data>
+  <data name="pgbNivel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Nível do som</value>
+  </data>
+  <data name="btnAbrirPastaResultado.Content" xml:space="preserve">
+    <value>Mostrar na pasta</value>
+  </data>
+  <data name="hlbAbrirArquivo.Content" xml:space="preserve">
+    <value>Abrir arquivo</value>
+  </data>
+  <data name="txbDicaSelecao.Text" xml:space="preserve">
+    <value>Arraste para selecionar a área a gravar
+Enter ou duplo clique: tela inteira · Esc ou clique direito: cancelar</value>
+  </data>
+  <data name="DicaGravar" xml:space="preserve">
+    <value>Começar a gravar (F2)</value>
+  </data>
+  <data name="DicaPausar" xml:space="preserve">
+    <value>Pausar ou continuar (F3)</value>
+  </data>
+  <data name="DicaParar" xml:space="preserve">
+    <value>Parar e salvar (F2)</value>
+  </data>
+  <data name="Pausar" xml:space="preserve">
+    <value>Pausar</value>
+  </data>
+  <data name="Continuar" xml:space="preserve">
+    <value>Continuar</value>
+  </data>
+  <data name="EstadoGravando" xml:space="preserve">
+    <value>Gravando</value>
+  </data>
+  <data name="EstadoPausado" xml:space="preserve">
+    <value>Pausado</value>
+  </data>
+  <data name="EstadoFinalizando" xml:space="preserve">
+    <value>Salvando…</value>
+  </data>
+  <data name="NomeArquivo" xml:space="preserve">
+    <value>Gravação_{0:yyyy-MM-dd_HH-mm-ss}</value>
+  </data>
+  <data name="GravacaoSalvaTitulo" xml:space="preserve">
+    <value>Gravação salva</value>
+  </data>
+  <data name="ErroTitulo" xml:space="preserve">
+    <value>Erro</value>
+  </data>
+  <data name="ErroIniciar" xml:space="preserve">
+    <value>Não foi possível iniciar a gravação: {0}</value>
+  </data>
+  <data name="ErroGravacao" xml:space="preserve">
+    <value>A gravação falhou: {0}</value>
+  </data>
+  <data name="ErroSemMonitor" xml:space="preserve">
+    <value>Nenhum monitor encontrado</value>
+  </data>
+  <data name="ErroFormatoAudio" xml:space="preserve">
+    <value>Formato de áudio não suportado: {0}</value>
+  </data>
+  <data name="FecharGravandoTitulo" xml:space="preserve">
+    <value>Gravação em andamento</value>
+  </data>
+  <data name="FecharGravandoMensagem" xml:space="preserve">
+    <value>Parar a gravação, salvar o arquivo e fechar o Gravador?</value>
+  </data>
+  <data name="Sim" xml:space="preserve">
+    <value>Sim</value>
+  </data>
+  <data name="Nao" xml:space="preserve">
+    <value>Não</value>
+  </data>
+  <data name="MonitorPrincipal" xml:space="preserve">
+    <value>monitor {0} (principal)</value>
+  </data>
+  <data name="MonitorNumero" xml:space="preserve">
+    <value>monitor {0}</value>
+  </data>
+  <data name="AreaPadrao" xml:space="preserve">
+    <value>Nenhuma área escolhida: grava a tela inteira ({0} × {1}, {2})</value>
+  </data>
+  <data name="AreaTelaInteira" xml:space="preserve">
+    <value>Tela inteira: {0} × {1}, {2}</value>
+  </data>
+  <data name="AreaDescricao" xml:space="preserve">
+    <value>{0} × {1} pixels no {2}</value>
+  </data>
+  <data name="TamanhoSelecao" xml:space="preserve">
+    <value>{0} × {1}</value>
+  </data>
+  <data name="DispositivoPadrao" xml:space="preserve">
+    <value>Padrão do Windows</value>
+  </data>
+  <data name="AtalhosTitulo" xml:space="preserve">
+    <value>Teclas de atalho</value>
+  </data>
+  <data name="AtalhosEmUso" xml:space="preserve">
+    <value>F2 ou F3 já está em uso por outro programa; use os botões para gravar, pausar e parar.</value>
+  </data>
+</root>

@@ -1,0 +1,19 @@
+# CLAUDE.md — Gravador
+
+App WinUI 3 (Windows App SDK 2, .NET 10, x64, não empacotado) que grava a tela (área selecionada, com microfone e/ou som do computador opcionais) em MP4 e o áudio do computador em MP3. Segue a skill `winui3-app`.
+
+## Estrutura
+- `Gravador/JanelaPrincipal.xaml(.cs)` — janela única (Mica + TitleBar), estado da gravação, timer de status, `Disparar(Task)`.
+  - `.Tela.cs` gravação de tela · `.Audio.cs` gravação de áudio · `.Atalhos.cs` F2/F3 globais (RegisterHotKey + SetWindowSubclass) · `.Dialogos.cs` ContentDialog, InfoBar, pickers.
+- `Gravador/JanelaSelecaoArea.xaml(.cs)` — uma janela em tela cheia por monitor com a foto congelada da tela; devolve `AreaGravacao` (pixels físicos relativos ao monitor, largura/altura pares).
+- `Gravador/Servicos/` — sem UI: `GravadorTela` (ScreenRecorderLib 7), `GravadorAudioSistema` (NAudio loopback + NAudio.Lame), `Monitores`, `CapturaTela` (BitBlt), `DispositivosAudio`, `Configuracoes` (JSON em `%LocalAppData%\Gravador`), `Log`.
+- `Gravador/Strings/pt-BR/Resources.resw` — todos os textos (x:Uid no XAML, `Textos.Obter/Formatar` no código).
+
+## Convenções e decisões
+- Code-behind em partials (`DependentUpon`), nomes em português, prefixos de `x:Name` da skill (`cbx` ComboBox, `scd` SettingsCard, `sbr`/`sbi` SelectorBar, `pgb` ProgressBar, `ctl` ContentControl, `pnl` painel, `ret` Rectangle, `rge` RectangleGeometry).
+- Sem `<summary>`; comentar os contornos (por quê).
+- **NAudio fica na 2.x** (`NAudio.Core`/`NAudio.Wasapi` 2.2.1): o NAudio.Lame 2.1 é compilado contra o NAudio.Core 2.x.
+- **ScreenRecorderLib 7**: áudio por `AudioOptions.AudioSources` (`CaptureAudioSource` = microfone, `LoopbackAudioSource` = som do computador); `SourceRect` da `DisplayRecordingSource` é relativo ao monitor; `DeviceName` é o `\\.\DISPLAYn` vindo de `GetMonitorInfo`. Liberar o `Recorder` na thread de UI, depois do evento de conclusão.
+- O loopback WASAPI não entrega dados em silêncio: `GravadorAudioSistema` toca silêncio no mesmo dispositivo (`WasapiOut` + `SilenceProvider`) para o MP3 manter a duração real.
+- A janela principal usa `WDA_EXCLUDEFROMCAPTURE`: não aparece nas gravações nem na foto da seleção.
+- Não fazer build automaticamente: o usuário compila no Visual Studio.

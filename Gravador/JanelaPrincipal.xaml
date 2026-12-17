@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="Gravador.JanelaPrincipal"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    xmlns:servicos="using:Gravador.Servicos">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="grdRaiz">
+        <Grid.Resources>
+            <DataTemplate x:Key="ModeloDispositivo" x:DataType="servicos:DispositivoAudio">
+                <TextBlock Text="{x:Bind Nome}" TextTrimming="CharacterEllipsis" />
+            </DataTemplate>
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TitleBar x:Name="tlbTitulo" IsBackButtonVisible="False" IsPaneToggleButtonVisible="False">
+            <TitleBar.IconSource>
+                <ImageIconSource ImageSource="ms-appx:///Assets/Gravador.ico" />
+            </TitleBar.IconSource>
+        </TitleBar>
+
+        <SelectorBar
+            x:Name="sbrModo"
+            Grid.Row="1"
+            Margin="12,0"
+            SelectionChanged="sbrModo_SelectionChanged">
+            <SelectorBarItem x:Name="sbiTela" x:Uid="sbiTela">
+                <SelectorBarItem.Icon>
+                    <FontIcon Glyph="&#xE7F4;" />
+                </SelectorBarItem.Icon>
+            </SelectorBarItem>
+            <SelectorBarItem x:Name="sbiAudio" x:Uid="sbiAudio">
+                <SelectorBarItem.Icon>
+                    <FontIcon Glyph="&#xE767;" />
+                </SelectorBarItem.Icon>
+            </SelectorBarItem>
+        </SelectorBar>
+
+        <InfoBar
+            x:Name="ifbAviso"
+            Grid.Row="2"
+            Margin="16,8,16,0"
+            IsOpen="False">
+            <InfoBar.ActionButton>
+                <Button x:Name="btnAbrirPastaResultado" x:Uid="btnAbrirPastaResultado" Click="btnAbrirPastaResultado_Click" />
+            </InfoBar.ActionButton>
+            <HyperlinkButton
+                x:Name="hlbAbrirArquivo"
+                x:Uid="hlbAbrirArquivo"
+                Margin="0,0,0,8"
+                Click="hlbAbrirArquivo_Click" />
+        </InfoBar>
+
+        <ScrollViewer Grid.Row="3" Padding="16,0">
+            <ContentControl
+                x:Name="ctlConfiguracoes"
+                HorizontalContentAlignment="Stretch"
+                IsTabStop="False">
+                <Grid Margin="0,0,0,16">
+
+                    <!-- ===== Gravação de tela ===== -->
+                    <StackPanel x:Name="stkTela" Spacing="4">
+                        <TextBlock x:Uid="txbSecaoArea" Style="{StaticResource TituloSecaoStyle}" />
+                        <toolkit:SettingsCard x:Name="scdArea" x:Uid="scdArea">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE7A8;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button x:Name="btnSelecionarArea" x:Uid="btnSelecionarArea" Style="{StaticResource AccentButtonStyle}" Click="btnSelecionarArea_Click" />
+                                <Button x:Name="btnTelaInteira" x:Uid="btnTelaInteira" Click="btnTelaInteira_Click" />
+                            </StackPanel>
+                        </toolkit:SettingsCard>
+
+                        <TextBlock x:Uid="txbSecaoSom" Style="{StaticResource TituloSecaoStyle}" />
+                        <toolkit:SettingsCard x:Uid="scdMicrofone">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE720;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <ComboBox
+                                    x:Name="cbxMicrofone"
+                                    x:Uid="cbxMicrofone"
+                                    VerticalAlignment="Center"
+                                    ItemTemplate="{StaticResource ModeloDispositivo}"
+                                    Style="{StaticResource ComboConfiguracaoStyle}" />
+                                <ToggleSwitch x:Name="tgsMicrofone" x:Uid="tgsMicrofone" MinWidth="0" Toggled="tgsMicrofone_Toggled" />
+                            </StackPanel>
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard x:Uid="scdSomComputador">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE7F5;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <ComboBox
+                                    x:Name="cbxSaidaVideo"
+                                    x:Uid="cbxSaidaVideo"
+                                    VerticalAlignment="Center"
+                                    ItemTemplate="{StaticResource ModeloDispositivo}"
+                                    Style="{StaticResource ComboConfiguracaoStyle}" />
+                                <ToggleSwitch x:Name="tgsSomComputador" x:Uid="tgsSomComputador" MinWidth="0" Toggled="tgsSomComputador_Toggled" />
+                            </StackPanel>
+                        </toolkit:SettingsCard>
+
+                        <TextBlock x:Uid="txbSecaoVideo" Style="{StaticResource TituloSecaoStyle}" />
+                        <toolkit:SettingsCard x:Uid="scdCursor">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE962;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <ToggleSwitch x:Name="tgsCursor" x:Uid="tgsCursor" MinWidth="0" />
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard x:Uid="scdFps">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xEC4A;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <ComboBox x:Name="cbxFps" x:Uid="cbxFps" MinWidth="120">
+                                <ComboBoxItem Content="15" Tag="15" />
+                                <ComboBoxItem Content="24" Tag="24" />
+                                <ComboBoxItem Content="30" Tag="30" />
+                                <ComboBoxItem Content="60" Tag="60" />
+                            </ComboBox>
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard x:Uid="scdQualidade">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE9E9;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <ComboBox x:Name="cbxQualidade" x:Uid="cbxQualidade" MinWidth="120">
+                                <ComboBoxItem x:Uid="cbiQualidadeBaixa" Tag="50" />
+                                <ComboBoxItem x:Uid="cbiQualidadeMedia" Tag="70" />
+                                <ComboBoxItem x:Uid="cbiQualidadeAlta" Tag="90" />
+                            </ComboBox>
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard x:Uid="scdMinimizar">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE921;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <ToggleSwitch x:Name="tgsMinimizar" x:Uid="tgsMinimizar" MinWidth="0" />
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard x:Name="scdPastaVideos" x:Uid="scdPastaVideos">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE8B7;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button x:Name="btnTrocarPastaVideos" x:Uid="btnTrocarPasta" Click="btnTrocarPastaVideos_Click" />
+                                <Button x:Name="btnAbrirPastaVideos" x:Uid="btnAbrirPasta" Click="btnAbrirPastaVideos_Click" />
+                            </StackPanel>
+                        </toolkit:SettingsCard>
+                    </StackPanel>
+
+                    <!-- ===== Gravação de áudio do computador ===== -->
+                    <StackPanel x:Name="stkAudio" Spacing="4" Visibility="Collapsed">
+                        <TextBlock x:Uid="txbSecaoAudio" Style="{StaticResource TituloSecaoStyle}" />
+                        <toolkit:SettingsCard x:Uid="scdSaidaAudio">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE7F5;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <ComboBox
+                                x:Name="cbxSaidaAudio"
+                                x:Uid="cbxSaidaAudio"
+                                ItemTemplate="{StaticResource ModeloDispositivo}"
+                                Style="{StaticResource ComboConfiguracaoStyle}" />
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard x:Uid="scdBitrate">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE8D6;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <ComboBox x:Name="cbxBitrate" x:Uid="cbxBitrate" MinWidth="120">
+                                <ComboBoxItem Content="128 kbps" Tag="128" />
+                                <ComboBoxItem Content="192 kbps" Tag="192" />
+                                <ComboBoxItem Content="320 kbps" Tag="320" />
+                            </ComboBox>
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard x:Name="scdPastaAudios" x:Uid="scdPastaAudios">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE8B7;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button x:Name="btnTrocarPastaAudios" x:Uid="btnTrocarPasta" Click="btnTrocarPastaAudios_Click" />
+                                <Button x:Name="btnAbrirPastaAudios" x:Uid="btnAbrirPasta" Click="btnAbrirPastaAudios_Click" />
+                            </StackPanel>
+                        </toolkit:SettingsCard>
+                    </StackPanel>
+                </Grid>
+            </ContentControl>
+        </ScrollViewer>
+
+        <!-- ===== Transporte e status ===== -->
+        <Border
+            Grid.Row="4"
+            Padding="16,12"
+            Background="{ThemeResource LayerOnMicaBaseAltFillColorDefaultBrush}"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="0,1,0,0">
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button x:Name="btnGravar" Style="{StaticResource BotaoGravarStyle}" Click="btnGravar_Click">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE7C8;" FontSize="14" />
+                            <TextBlock x:Uid="txbGravar" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="btnPausar" Style="{StaticResource BotaoTransporteStyle}" Click="btnPausar_Click">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon x:Name="fntPausar" Glyph="&#xE769;" FontSize="14" />
+                            <TextBlock x:Name="txbPausar" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="btnParar" Style="{StaticResource BotaoTransporteStyle}" Click="btnParar_Click">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE71A;" FontSize="14" />
+                            <TextBlock x:Uid="txbParar" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <StackPanel
+                    Grid.Column="1"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="16">
+                    <ProgressBar
+                        x:Name="pgbNivel"
+                        x:Uid="pgbNivel"
+                        Width="120"
+                        VerticalAlignment="Center"
+                        Maximum="100"
+                        Visibility="Collapsed" />
+                    <FontIcon
+                        x:Name="fntIndicador"
+                        Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                        FontSize="12"
+                        Glyph="&#xE91F;"
+                        Visibility="Collapsed" />
+                    <TextBlock
+                        x:Name="txbEstado"
+                        VerticalAlignment="Center"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock
+                        x:Name="txbTamanho"
+                        VerticalAlignment="Center"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock
+                        x:Name="txbTempo"
+                        VerticalAlignment="Center"
+                        FontFamily="Consolas"
+                        Style="{StaticResource SubtitleTextBlockStyle}"
+                        Text="00:00:00" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

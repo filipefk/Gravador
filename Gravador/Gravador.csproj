@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <RootNamespace>Gravador</RootNamespace>
+    <AssemblyName>Gravador</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Gravador.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <!-- necessário para o código gerado do LibraryImport e para os ponteiros de função das callbacks Win32 -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <NeutralLanguage>pt-BR</NeutralLanguage>
+    <DefaultLanguage>pt-BR</DefaultLanguage>
+
+    <UseWinUI>true</UseWinUI>
+    <!-- Sem MSIX: o MSIX virtualizaria o HKCU e a pasta de dados -->
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>false</SelfContained>
+    <!-- Gera e publica o Gravador.pri (XAML compilado e textos); sem ele o exe publicado fecha ao abrir. -->
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsAppSdkIncludeVersionInfo>true</WindowsAppSdkIncludeVersionInfo>
+
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AppendPlatformToOutputPath>false</AppendPlatformToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.3.261208" />
+    <!-- Gravação de tela (Media Foundation, MP4 H.264 + AAC). Requer o Visual C++ Redistributable x64. -->
+    <PackageReference Include="ScreenRecorderLib" Version="7.0.1" />
+    <!-- NAudio 2.x: o NAudio.Lame 2.1 é compilado contra o NAudio.Core 2.x (a 3.x pode quebrar a compatibilidade binária). -->
+    <PackageReference Include="NAudio.Core" Version="2.2.1" />
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+    <PackageReference Include="NAudio.Lame" Version="2.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\Gravador.ico" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- partials da janela aninhados no XAML no Solution Explorer -->
+  <ItemGroup>
+    <Compile Update="JanelaPrincipal.*.cs" DependentUpon="JanelaPrincipal.xaml" />
+  </ItemGroup>
+</Project>
