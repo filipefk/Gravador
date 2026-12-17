@@ -81,15 +81,17 @@ public sealed partial class JanelaPrincipal : Window
         AppWindow.Move(new PointInt32(area.X + (area.Width - AppWindow.Size.Width) / 2,
                                       area.Y + Math.Max(0, (area.Height - AppWindow.Size.Height) / 2)));
 
-        // A própria janela nunca aparece nas gravações nem na foto usada para selecionar a área.
+        // A própria janela nunca aparece nas gravações.
         NativeMethods.SetWindowDisplayAffinity(_hwnd, NativeMethods.WDA_EXCLUDEFROMCAPTURE);
         RegistrarAtalhos();
+        CriarMoldura();
     }
 
     private void sbrModo_SelectionChanged(SelectorBar sender, SelectorBarSelectionChangedEventArgs args)
     {
         stkTela.Visibility = ModoAudio ? Visibility.Collapsed : Visibility.Visible;
         stkAudio.Visibility = ModoAudio ? Visibility.Visible : Visibility.Collapsed;
+        AtualizarMoldura();
     }
 
     private void btnGravar_Click(object sender, RoutedEventArgs e) => IniciarGravacao();
@@ -110,6 +112,7 @@ public sealed partial class JanelaPrincipal : Window
         catch (Exception ex)
         {
             Log.Gravar(ex);
+            _moldura?.DefinirGravando(false);
             MostrarErro(Textos.Formatar("ErroIniciar", ex.Message));
             return;
         }
@@ -170,7 +173,11 @@ public sealed partial class JanelaPrincipal : Window
 
     private void EncerrarGravacao()
     {
-        if (_gravandoTela) _gravadorTela.Liberar();
+        if (_gravandoTela)
+        {
+            _gravadorTela.Liberar();
+            _moldura?.DefinirGravando(false);
+        }
         _estado = EstadoGravacao.Parado;
         _caminhoAtual = null;
         _timerStatus.Stop();
@@ -272,6 +279,7 @@ public sealed partial class JanelaPrincipal : Window
         SalvarConfiguracoesAudio();
         _config.AbaAtiva = ModoAudio ? 1 : 0;
         _config.Salvar();
+        _moldura?.Fechar();
         _gravadorTela.Dispose();
         _gravadorAudio.Dispose();
     }

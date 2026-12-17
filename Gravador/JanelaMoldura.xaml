@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="Gravador.JanelaMoldura"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controles="using:Gravador.Controles">
+
+    <!-- Só a borda, as alças e o bloco central existem de fato: o resto é recortado pela região da janela (SetWindowRgn). -->
+    <Grid x:Name="grdRaiz">
+        <Grid.Resources>
+            <Style x:Key="AlcaStyle" TargetType="controles:AlcaMoldura">
+                <Setter Property="Width" Value="10" />
+                <Setter Property="Height" Value="10" />
+                <Setter Property="Background" Value="#FFD8F5C4" />
+                <Setter Property="BorderBrush" Value="#FF4E9A2A" />
+                <Setter Property="BorderThickness" Value="1" />
+            </Style>
+        </Grid.Resources>
+
+        <controles:AlcaMoldura
+            x:Name="alcMoldura"
+            PointerPressed="Alca_PointerPressed"
+            PointerMoved="Alca_PointerMoved"
+            PointerReleased="Alca_PointerReleased"
+            PointerCaptureLost="Alca_PointerCaptureLost">
+            <Border x:Name="brdMoldura" BorderThickness="4" />
+        </controles:AlcaMoldura>
+
+        <controles:AlcaMoldura
+            x:Name="pnlCentro"
+            Width="110"
+            Height="66"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Background="#E0202020"
+            CornerRadius="4"
+            PointerPressed="Alca_PointerPressed"
+            PointerMoved="Alca_PointerMoved"
+            PointerReleased="Alca_PointerReleased"
+            PointerCaptureLost="Alca_PointerCaptureLost">
+            <StackPanel VerticalAlignment="Center" Spacing="2">
+                <FontIcon x:Name="fntMover" Glyph="&#xE7C2;" FontSize="28" />
+                <TextBlock
+                    x:Name="txbTamanho"
+                    HorizontalAlignment="Center"
+                    Foreground="White"
+                    Style="{StaticResource CaptionTextBlockStyle}" />
+            </StackPanel>
+        </controles:AlcaMoldura>
+
+        <controles:AlcaMoldura x:Name="alcEsquerdaCima" HorizontalAlignment="Left" VerticalAlignment="Top" Style="{StaticResource AlcaStyle}"
+            PointerPressed="Alca_PointerPressed" PointerMoved="Alca_PointerMoved" PointerReleased="Alca_PointerReleased" PointerCaptureLost="Alca_PointerCaptureLost" />
+        <controles:AlcaMoldura x:Name="alcCima" HorizontalAlignment="Center" VerticalAlignment="Top" Style="{StaticResource AlcaStyle}"
+            PointerPressed="Alca_PointerPressed" PointerMoved="Alca_PointerMoved" PointerReleased="Alca_PointerReleased" PointerCaptureLost="Alca_PointerCaptureLost" />
+        <controles:AlcaMoldura x:Name="alcDireitaCima" HorizontalAlignment="Right" VerticalAlignment="Top" Style="{StaticResource AlcaStyle}"
+            PointerPressed="Alca_PointerPressed" PointerMoved="Alca_PointerMoved" PointerReleased="Alca_PointerReleased" PointerCaptureLost="Alca_PointerCaptureLost" />
+        <controles:AlcaMoldura x:Name="alcEsquerda" HorizontalAlignment="Left" VerticalAlignment="Center" Style="{StaticResource AlcaStyle}"
+            PointerPressed="Alca_PointerPressed" PointerMoved="Alca_PointerMoved" PointerReleased="Alca_PointerReleased" PointerCaptureLost="Alca_PointerCaptureLost" />
+        <controles:AlcaMoldura x:Name="alcDireita" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource AlcaStyle}"
+            PointerPressed="Alca_PointerPressed" PointerMoved="Alca_PointerMoved" PointerReleased="Alca_PointerReleased" PointerCaptureLost="Alca_PointerCaptureLost" />
+        <controles:AlcaMoldura x:Name="alcEsquerdaBaixo" HorizontalAlignment="Left" VerticalAlignment="Bottom" Style="{StaticResource AlcaStyle}"
+            PointerPressed="Alca_PointerPressed" PointerMoved="Alca_PointerMoved" PointerReleased="Alca_PointerReleased" PointerCaptureLost="Alca_PointerCaptureLost" />
+        <controles:AlcaMoldura x:Name="alcBaixo" HorizontalAlignment="Center" VerticalAlignment="Bottom" Style="{StaticResource AlcaStyle}"
+            PointerPressed="Alca_PointerPressed" PointerMoved="Alca_PointerMoved" PointerReleased="Alca_PointerReleased" PointerCaptureLost="Alca_PointerCaptureLost" />
+        <controles:AlcaMoldura x:Name="alcDireitaBaixo" HorizontalAlignment="Right" VerticalAlignment="Bottom" Style="{StaticResource AlcaStyle}"
+            PointerPressed="Alca_PointerPressed" PointerMoved="Alca_PointerMoved" PointerReleased="Alca_PointerReleased" PointerCaptureLost="Alca_PointerCaptureLost" />
+    </Grid>
+</Window>

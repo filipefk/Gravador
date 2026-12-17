@@ -19,8 +19,8 @@
   <data name="scdArea.Header" xml:space="preserve">
     <value>Área de gravação</value>
   </data>
-  <data name="btnSelecionarArea.Content" xml:space="preserve">
-    <value>Selecionar área</value>
+  <data name="btnTodasTelas.Content" xml:space="preserve">
+    <value>Todas as telas</value>
   </data>
   <data name="btnTelaInteira.Content" xml:space="preserve">
     <value>Tela inteira</value>
@@ -139,10 +139,6 @@
   <data name="hlbAbrirArquivo.Content" xml:space="preserve">
     <value>Abrir arquivo</value>
   </data>
-  <data name="txbDicaSelecao.Text" xml:space="preserve">
-    <value>Arraste para selecionar a área a gravar
-Enter ou duplo clique: tela inteira · Esc ou clique direito: cancelar</value>
-  </data>
   <data name="DicaGravar" xml:space="preserve">
     <value>Começar a gravar (F2)</value>
   </data>
@@ -206,14 +202,14 @@ Enter ou duplo clique: tela inteira · Esc ou clique direito: cancelar</value>
   <data name="MonitorNumero" xml:space="preserve">
     <value>monitor {0}</value>
   </data>
-  <data name="AreaPadrao" xml:space="preserve">
-    <value>Nenhuma área escolhida: grava a tela inteira ({0} × {1}, {2})</value>
-  </data>
   <data name="AreaTelaInteira" xml:space="preserve">
     <value>Tela inteira: {0} × {1}, {2}</value>
   </data>
   <data name="AreaDescricao" xml:space="preserve">
-    <value>{0} × {1} pixels no {2}</value>
+    <value>{0} × {1} pixels · arraste a moldura verde para mudar</value>
+  </data>
+  <data name="AreaTodasTelas" xml:space="preserve">
+    <value>Todas as telas: {0} × {1}, {2} monitores</value>
   </data>
   <data name="TamanhoSelecao" xml:space="preserve">
     <value>{0} × {1}</value>

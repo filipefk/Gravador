@@ -27,12 +27,18 @@ internal sealed class GravadorTela : IDisposable
         Liberar();
 
         var area = opcoes.Area;
-        var fonte = new DisplayRecordingSource(area.Monitor)
-        {
-            // SourceRect da fonte recorta o próprio monitor: coordenadas relativas ao canto dele.
-            SourceRect = new ScreenRect(area.X, area.Y, area.Largura, area.Altura),
-            IsCursorCaptureEnabled = opcoes.MostrarCursor,
-        };
+        // Uma fonte por monitor que a área toca: SourceRect recorta o monitor (coordenadas relativas ao canto dele)
+        // e Position coloca o pedaço no lugar certo do quadro final. O que não cai em nenhum monitor sai preto.
+        var fontes = Monitores.Recortes(area)
+            .Select(r => (RecordingSourceBase)new DisplayRecordingSource(r.Monitor.NomeDispositivo)
+            {
+                SourceRect = new ScreenRect(r.Recorte.X, r.Recorte.Y, r.Recorte.Width, r.Recorte.Height),
+                Position = new ScreenPoint(r.Posicao.X, r.Posicao.Y),
+                IsCursorCaptureEnabled = opcoes.MostrarCursor,
+                IsBorderRequired = false,
+            })
+            .ToList();
+        if (fontes.Count == 0) throw new InvalidOperationException(Textos.Obter("ErroSemMonitor"));
 
         var fontesAudio = new List<AudioSourceBase>();
         if (opcoes.Microfone)
@@ -46,7 +52,7 @@ internal sealed class GravadorTela : IDisposable
 
         var configuracao = new RecorderOptions
         {
-            SourceOptions = new SourceOptions { RecordingSources = [fonte] },
+            SourceOptions = new SourceOptions { RecordingSources = fontes },
             OutputOptions = new OutputOptions
             {
                 RecorderMode = RecorderMode.Video,

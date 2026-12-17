@@ -12,12 +12,16 @@ public sealed class Configuracoes
     public string PastaVideos { get; set; } = PastaPadrao(Environment.SpecialFolder.MyVideos);
     public string PastaAudios { get; set; } = PastaPadrao(Environment.SpecialFolder.MyMusic);
 
-    // Área de gravação: em pixels físicos, relativa ao canto superior esquerdo do monitor.
-    public string? AreaMonitor { get; set; }
+    // Área de gravação: em pixels físicos da área de trabalho virtual (pode cruzar monitores).
+    public bool AreaDefinida { get; set; }
     public int AreaX { get; set; }
     public int AreaY { get; set; }
     public int AreaLargura { get; set; }
     public int AreaAltura { get; set; }
+
+    // Formato antigo: área relativa ao canto deste monitor. Só lido, para migrar; nunca gravado.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? AreaMonitor { get; set; }
 
     public bool Microfone { get; set; }
     public string? IdMicrofone { get; set; }
@@ -77,7 +81,21 @@ public sealed class Configuracoes
         if (!QualidadesPermitidas.Contains(Qualidade)) Qualidade = 70;
         if (!BitratesPermitidos.Contains(BitrateMp3)) BitrateMp3 = 192;
         AbaAtiva = Math.Clamp(AbaAtiva, 0, 1);
-        if (AreaLargura < 2 || AreaAltura < 2) AreaMonitor = null;
+        MigrarAreaAntiga();
+        if (AreaLargura < 2 || AreaAltura < 2) AreaDefinida = false;
+    }
+
+    private void MigrarAreaAntiga()
+    {
+        if (AreaMonitor is null) return;
+        var monitor = Monitores.Listar().FirstOrDefault(m => m.NomeDispositivo == AreaMonitor);
+        AreaDefinida = monitor is not null;
+        if (monitor is not null)
+        {
+            AreaX += monitor.Limites.X;
+            AreaY += monitor.Limites.Y;
+        }
+        AreaMonitor = null;
     }
 }
 

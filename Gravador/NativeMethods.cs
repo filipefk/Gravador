@@ -11,8 +11,8 @@ internal static unsafe partial class NativeMethods
     public const uint WDA_EXCLUDEFROMCAPTURE = 0x11;
     public const uint MONITORINFOF_PRIMARY = 1;
     public const uint MONITOR_DEFAULTTONEAREST = 2;
-    public const uint SRCCOPY = 0x00CC0020;
-    public const uint CAPTUREBLT = 0x40000000;
+    public const int RGN_OR = 2;
+    public const int RGN_DIFF = 4;
 
     [StructLayout(LayoutKind.Sequential)]
     public struct RECT
@@ -35,19 +35,10 @@ internal static unsafe partial class NativeMethods
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    public struct BITMAPINFOHEADER
+    public struct POINT
     {
-        public uint biSize;
-        public int biWidth;
-        public int biHeight;
-        public ushort biPlanes;
-        public ushort biBitCount;
-        public uint biCompression;
-        public uint biSizeImage;
-        public int biXPelsPerMeter;
-        public int biYPelsPerMeter;
-        public uint biClrUsed;
-        public uint biClrImportant;
+        public int X;
+        public int Y;
     }
 
     [LibraryImport("user32.dll")]
@@ -63,32 +54,22 @@ internal static unsafe partial class NativeMethods
     public static partial nint MonitorFromWindow(nint hwnd, uint dwFlags);
 
     [LibraryImport("user32.dll")]
-    public static partial nint GetDC(nint hWnd);
-
-    [LibraryImport("user32.dll")]
-    public static partial int ReleaseDC(nint hWnd, nint hDC);
-
-    [LibraryImport("gdi32.dll")]
-    public static partial nint CreateCompatibleDC(nint hdc);
-
-    [LibraryImport("gdi32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
-    public static partial bool DeleteDC(nint hdc);
+    public static partial bool GetCursorPos(out POINT lpPoint);
 
     [LibraryImport("gdi32.dll")]
-    public static partial nint CreateDIBSection(nint hdc, ref BITMAPINFOHEADER pbmi, uint usage,
-        out nint ppvBits, nint hSection, uint offset);
+    public static partial nint CreateRectRgn(int x1, int y1, int x2, int y2);
 
     [LibraryImport("gdi32.dll")]
-    public static partial nint SelectObject(nint hdc, nint h);
+    public static partial int CombineRgn(nint hrgnDst, nint hrgnSrc1, nint hrgnSrc2, int iMode);
 
     [LibraryImport("gdi32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static partial bool DeleteObject(nint ho);
 
-    [LibraryImport("gdi32.dll")]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    public static partial bool BitBlt(nint hdc, int x, int y, int cx, int cy, nint hdcSrc, int x1, int y1, uint rop);
+    // Depois de uma chamada bem-sucedida a região pertence ao sistema: não chamar DeleteObject nela.
+    [LibraryImport("user32.dll")]
+    public static partial int SetWindowRgn(nint hWnd, nint hRgn, [MarshalAs(UnmanagedType.Bool)] bool bRedraw);
 
     [LibraryImport("user32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]

@@ -3,13 +3,13 @@
 Gravador de tela e de áudio para Windows 10/11, feito em WinUI 3 (.NET 10).
 
 ## Funções
-- **Tela** — grava em MP4 (H.264) uma área escolhida com o mouse ou um monitor inteiro. Opções: microfone (sim/não), som do computador (sim/não), cursor, quadros por segundo, qualidade e minimizar ao gravar.
+- **Tela** — grava em MP4 (H.264) a área marcada pela moldura, um monitor inteiro ou todas as telas num só vídeo. Opções: microfone (sim/não), som do computador (sim/não), cursor, quadros por segundo, qualidade e minimizar ao gravar.
 - **Áudio do computador** — grava em MP3 (128/192/320 kbps) tudo o que toca no alto-falante ou fone escolhido.
 - Pausar e continuar; teclas globais **F2** (gravar/parar) e **F3** (pausar/continuar), que funcionam mesmo com a janela minimizada.
 - A janela do Gravador nunca aparece nas gravações.
 
-## Selecionar a área
-Clique em **Selecionar área**: a tela congela e escurece. Arraste um retângulo e solte. **Enter** ou duplo clique escolhe o monitor inteiro; **Esc** ou clique direito cancela.
+## Escolher a área
+Na aba **Tela** aparece uma moldura verde flutuante: arraste pela borda ou pelo ícone do meio para mover e pelas alças para redimensionar (ela pode cruzar monitores). **Tela inteira** encaixa a moldura no monitor em que ela está; **Todas as telas** a estica sobre todos os monitores. Ao gravar, a moldura fica vermelha e fixa; ela nunca aparece no vídeo. Partes da área fora de qualquer monitor saem pretas.
 
 ## Requisitos
 - Windows 10 2004 (19041) ou mais novo, x64.

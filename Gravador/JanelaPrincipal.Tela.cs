@@ -8,6 +8,7 @@ namespace Gravador;
 public sealed partial class JanelaPrincipal
 {
     private AreaGravacao? _area;
+    private JanelaMoldura? _moldura;
 
     private void CarregarConfiguracoesTela()
     {
@@ -22,9 +23,9 @@ public sealed partial class JanelaPrincipal
         cbxMicrofone.IsEnabled = tgsMicrofone.IsOn;
         cbxSaidaVideo.IsEnabled = tgsSomComputador.IsOn;
 
-        _area = _config.AreaMonitor is null
-            ? null
-            : new AreaGravacao(_config.AreaMonitor, _config.AreaX, _config.AreaY, _config.AreaLargura, _config.AreaAltura);
+        _area = Monitores.Validar(_config.AreaDefinida
+            ? new AreaGravacao(_config.AreaX, _config.AreaY, _config.AreaLargura, _config.AreaAltura)
+            : null);
         AtualizarDescricaoArea();
         scdPastaVideos.Description = _config.PastaVideos;
     }
@@ -39,23 +40,45 @@ public sealed partial class JanelaPrincipal
         _config.MinimizarAoGravar = tgsMinimizar.IsOn;
         _config.Fps = TagSelecionada(cbxFps, 30);
         _config.Qualidade = TagSelecionada(cbxQualidade, 70);
-        _config.AreaMonitor = _area?.Monitor;
+        _config.AreaDefinida = _area is not null;
         _config.AreaX = _area?.X ?? 0;
         _config.AreaY = _area?.Y ?? 0;
         _config.AreaLargura = _area?.Largura ?? 0;
         _config.AreaAltura = _area?.Altura ?? 0;
     }
 
+    // A moldura aparece só na aba Tela, e só depois que a janela principal carregou (ela precisa da área validada).
+    private void CriarMoldura()
+    {
+        if (_area is null) return;
+        _moldura = new JanelaMoldura(_area);
+        _moldura.AreaAlterada += area =>
+        {
+            _area = area;
+            AtualizarDescricaoArea();
+        };
+        AtualizarMoldura();
+    }
+
+    private void AtualizarMoldura()
+    {
+        if (_moldura is null) return;
+        if (ModoAudio)
+        {
+            _moldura.Esconder();
+            return;
+        }
+        if (_moldura.Mostrar()) Activate(); // a primeira exibição ativa a moldura: o foco volta para a janela principal
+    }
+
     private void IniciarGravacaoTela()
     {
-        // Sem área escolhida (ou se ela não existe mais), grava o monitor principal inteiro.
-        var validada = Monitores.Validar(_area)
+        var area = Monitores.Validar(_area)
             ?? throw new InvalidOperationException(Textos.Obter("ErroSemMonitor"));
-        _area = validada.Area;
-        AtualizarDescricaoArea();
+        DefinirArea(area);
 
         var opcoes = new OpcoesGravacaoTela(
-            validada.Area,
+            area,
             tgsMicrofone.IsOn,
             IdSelecionado(cbxMicrofone),
             tgsSomComputador.IsOn,
@@ -66,42 +89,46 @@ public sealed partial class JanelaPrincipal
 
         _caminhoAtual = NovoNomeArquivo(_config.PastaVideos, ".mp4");
         _gravadorTela.Iniciar(opcoes, _caminhoAtual);
-    }
-
-    private void btnSelecionarArea_Click(object sender, RoutedEventArgs e) => Disparar(SelecionarAreaAsync());
-
-    private async Task SelecionarAreaAsync()
-    {
-        var area = await JanelaSelecaoArea.SelecionarAsync();
-        Activate();
-        if (area is null) return;
-        _area = area;
-        AtualizarDescricaoArea();
+        _moldura?.DefinirGravando(true);
     }
 
     private void btnTelaInteira_Click(object sender, RoutedEventArgs e)
     {
-        if (Monitores.DaJanela(_hwnd) is not { } monitor) return;
-        _area = Monitores.TelaInteira(monitor);
+        var monitor = (_area is null ? null : Monitores.DaArea(_area)) ?? Monitores.DaJanela(_hwnd);
+        if (monitor is not null) DefinirArea(Monitores.TelaInteira(monitor));
+    }
+
+    private void btnTodasTelas_Click(object sender, RoutedEventArgs e)
+    {
+        if (Monitores.TodasAsTelas() is { } area) DefinirArea(area);
+    }
+
+    private void DefinirArea(AreaGravacao area)
+    {
+        _area = area;
+        _moldura?.Posicionar(area);
         AtualizarDescricaoArea();
     }
 
     private void AtualizarDescricaoArea()
     {
-        var validada = Monitores.Validar(_area);
-        if (validada is not { } v)
+        if (Monitores.Validar(_area) is not { } area)
         {
             scdArea.Description = Textos.Obter("ErroSemMonitor");
             return;
         }
 
-        var nomeMonitor = Textos.Formatar(v.Monitor.Principal ? "MonitorPrincipal" : "MonitorNumero", v.Monitor.Numero);
-        var telaInteira = v.Area.X == 0 && v.Area.Y == 0
-            && v.Area.Largura == Monitores.Par(v.Monitor.Limites.Width)
-            && v.Area.Altura == Monitores.Par(v.Monitor.Limites.Height);
-        scdArea.Description = _area is null
-            ? Textos.Formatar("AreaPadrao", v.Area.Largura, v.Area.Altura, nomeMonitor)
-            : Textos.Formatar(telaInteira ? "AreaTelaInteira" : "AreaDescricao", v.Area.Largura, v.Area.Altura, nomeMonitor);
+        var monitores = Monitores.Listar();
+        var inteira = monitores.FirstOrDefault(m => Monitores.TelaInteira(m) == area);
+        if (inteira is not null)
+        {
+            var nome = Textos.Formatar(inteira.Principal ? "MonitorPrincipal" : "MonitorNumero", inteira.Numero);
+            scdArea.Description = Textos.Formatar("AreaTelaInteira", area.Largura, area.Altura, nome);
+        }
+        else if (monitores.Count > 1 && Monitores.TodasAsTelas() == area)
+            scdArea.Description = Textos.Formatar("AreaTodasTelas", area.Largura, area.Altura, monitores.Count);
+        else
+            scdArea.Description = Textos.Formatar("AreaDescricao", area.Largura, area.Altura);
     }
 
     private void tgsMicrofone_Toggled(object sender, RoutedEventArgs e) => cbxMicrofone.IsEnabled = tgsMicrofone.IsOn;

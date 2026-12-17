@@ -5,15 +5,16 @@ App WinUI 3 (Windows App SDK 2, .NET 10, x64, não empacotado) que grava a tela 
 ## Estrutura
 - `Gravador/JanelaPrincipal.xaml(.cs)` — janela única (Mica + TitleBar), estado da gravação, timer de status, `Disparar(Task)`.
   - `.Tela.cs` gravação de tela · `.Audio.cs` gravação de áudio · `.Atalhos.cs` F2/F3 globais (RegisterHotKey + SetWindowSubclass) · `.Dialogos.cs` ContentDialog, InfoBar, pickers.
-- `Gravador/JanelaSelecaoArea.xaml(.cs)` — uma janela em tela cheia por monitor com a foto congelada da tela; devolve `AreaGravacao` (pixels físicos relativos ao monitor, largura/altura pares).
-- `Gravador/Servicos/` — sem UI: `GravadorTela` (ScreenRecorderLib 7), `GravadorAudioSistema` (NAudio loopback + NAudio.Lame), `Monitores`, `CapturaTela` (BitBlt), `DispositivosAudio`, `Configuracoes` (JSON em `%LocalAppData%\Gravador`), `Log`.
+- `Gravador/JanelaMoldura.xaml(.cs)` — moldura flutuante (sempre no topo, sem borda) que marca a área na aba Tela: verde e arrastável parada, vermelha e fixa gravando. O miolo é recortado por `SetWindowRgn` (o clique atravessa); arrasto feito à mão com `GetCursorPos` + `AppWindow.MoveAndResize`; alças são `Controles/AlcaMoldura` (ProtectedCursor). Dispara `AreaAlterada` ao soltar.
+- `AreaGravacao` — pixels físicos da área de trabalho virtual (pode cruzar monitores), largura/altura pares; `Monitores.Validar` encaixa na união dos monitores.
+- `Gravador/Servicos/` — sem UI: `GravadorTela` (ScreenRecorderLib 7), `GravadorAudioSistema` (NAudio loopback + NAudio.Lame), `Monitores`, `DispositivosAudio`, `Configuracoes` (JSON em `%LocalAppData%\Gravador`), `Log`.
 - `Gravador/Strings/pt-BR/Resources.resw` — todos os textos (x:Uid no XAML, `Textos.Obter/Formatar` no código).
 
 ## Convenções e decisões
 - Code-behind em partials (`DependentUpon`), nomes em português, prefixos de `x:Name` da skill (`cbx` ComboBox, `scd` SettingsCard, `sbr`/`sbi` SelectorBar, `pgb` ProgressBar, `ctl` ContentControl, `pnl` painel, `ret` Rectangle, `rge` RectangleGeometry).
 - Sem `<summary>`; comentar os contornos (por quê).
 - **NAudio fica na 2.x** (`NAudio.Core`/`NAudio.Wasapi` 2.2.1): o NAudio.Lame 2.1 é compilado contra o NAudio.Core 2.x.
-- **ScreenRecorderLib 7**: áudio por `AudioOptions.AudioSources` (`CaptureAudioSource` = microfone, `LoopbackAudioSource` = som do computador); `SourceRect` da `DisplayRecordingSource` é relativo ao monitor; `DeviceName` é o `\\.\DISPLAYn` vindo de `GetMonitorInfo`. Liberar o `Recorder` na thread de UI, depois do evento de conclusão.
+- **ScreenRecorderLib 7**: áudio por `AudioOptions.AudioSources` (`CaptureAudioSource` = microfone, `LoopbackAudioSource` = som do computador); uma `DisplayRecordingSource` por monitor que a área toca (`Monitores.Recortes`), com `SourceRect` relativo ao monitor e `Position` relativa ao canto da área; `DeviceName` é o `\\.\DISPLAYn` vindo de `GetMonitorInfo`. Liberar o `Recorder` na thread de UI, depois do evento de conclusão.
 - O loopback WASAPI não entrega dados em silêncio: `GravadorAudioSistema` toca silêncio no mesmo dispositivo (`WasapiOut` + `SilenceProvider`) para o MP3 manter a duração real.
-- A janela principal usa `WDA_EXCLUDEFROMCAPTURE`: não aparece nas gravações nem na foto da seleção.
+- A janela principal e a moldura usam `WDA_EXCLUDEFROMCAPTURE`: não aparecem nas gravações.
 - Não fazer build automaticamente: o usuário compila no Visual Studio.
