@@ -24,6 +24,14 @@ Abra `Gravador.slnx` no Visual Studio (plataforma x64). Para publicar:
 dotnet publish Gravador\Gravador.csproj -c Release -r win-x64 --self-contained false -p:Platform=x64 -o Gravador\bin\Publicar
 ```
 
+## Instalador
+Instalador para Windows gerado com [Inno Setup](https://jrsoftware.org/isinfo.php). Instala em `C:\Program Files\Gravador` e cria atalho no menu Iniciar (e, opcionalmente, na área de trabalho). Se o **.NET 10 Runtime** ou o **Visual C++ Redistributable x64** não forem encontrados, ele avisa e oferece abrir a página de download, sem interromper a instalação. A desinstalação mantém as configurações e as gravações.
+
+Para gerar (requer o `iscc` do Inno Setup no PATH):
+
+1. Atualize a versão em `Gravador\Instalador\Instalador.iss` (`AppVersion` e `OutputBaseFilename`), em `Gravador\Gravador.csproj` (`Version`) e em `Gravador\app.manifest` (`assemblyIdentity version`).
+2. Execute `Release.cmd` na raiz: publica em Release (x64) em `Gravador\bin\Publicar`, apaga o instalador anterior e gera `Gravador\Instalador\Gravador-X.Y.Z.exe`.
+
 Configurações e log de erros ficam em `%LocalAppData%\Gravador`. Vídeos vão para `Vídeos\Gravador` e áudios para `Música\Gravador` (dá para trocar na tela).
 
 ## Bibliotecas
