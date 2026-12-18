@@ -8,6 +8,7 @@ internal static unsafe partial class NativeMethods
     public const uint MOD_NOREPEAT = 0x4000;
     public const uint VK_F2 = 0x71;
     public const uint VK_F3 = 0x72;
+    public const uint WDA_NONE = 0;
     public const uint WDA_EXCLUDEFROMCAPTURE = 0x11;
     public const uint MONITORINFOF_PRIMARY = 1;
     public const uint MONITOR_DEFAULTTONEAREST = 2;

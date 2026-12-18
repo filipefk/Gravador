@@ -43,6 +43,7 @@ public sealed partial class JanelaPrincipal : Window
         SetTitleBar(tlbTitulo);
         AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "Gravador.ico"));
         AppWindow.Closing += AppWindow_Closing;
+        AppWindow.Changed += AppWindow_Changed;
         Closed += JanelaPrincipal_Closed;
         grdRaiz.Loaded += grdRaiz_Loaded;
 
@@ -81,8 +82,6 @@ public sealed partial class JanelaPrincipal : Window
         AppWindow.Move(new PointInt32(area.X + (area.Width - AppWindow.Size.Width) / 2,
                                       area.Y + Math.Max(0, (area.Height - AppWindow.Size.Height) / 2)));
 
-        // A própria janela nunca aparece nas gravações.
-        NativeMethods.SetWindowDisplayAffinity(_hwnd, NativeMethods.WDA_EXCLUDEFROMCAPTURE);
         RegistrarAtalhos();
         CriarMoldura();
     }
@@ -113,6 +112,7 @@ public sealed partial class JanelaPrincipal : Window
         {
             Log.Gravar(ex);
             _moldura?.DefinirGravando(false);
+            ExcluirDaCaptura(false);
             MostrarErro(Textos.Formatar("ErroIniciar", ex.Message));
             return;
         }
@@ -177,6 +177,7 @@ public sealed partial class JanelaPrincipal : Window
         {
             _gravadorTela.Liberar();
             _moldura?.DefinirGravando(false);
+            ExcluirDaCaptura(false);
         }
         _estado = EstadoGravacao.Parado;
         _caminhoAtual = null;
@@ -189,6 +190,7 @@ public sealed partial class JanelaPrincipal : Window
             Activate();
         }
         _minimizadaPelaGravacao = false;
+        AtualizarMoldura(); // se a janela continuou minimizada, a moldura verde não volta
     }
 
     private void AtualizarEstado()

@@ -1,4 +1,5 @@
 using Gravador.Servicos;
+using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using NAudio.CoreAudioApi;
@@ -9,6 +10,7 @@ public sealed partial class JanelaPrincipal
 {
     private AreaGravacao? _area;
     private JanelaMoldura? _moldura;
+    private bool _minimizada;
 
     private void CarregarConfiguracoesTela()
     {
@@ -63,12 +65,21 @@ public sealed partial class JanelaPrincipal
     private void AtualizarMoldura()
     {
         if (_moldura is null) return;
-        if (ModoAudio)
+        // Com a janela minimizada a moldura some, exceto gravando: aí ela é o aviso (vermelho) do que está sendo gravado.
+        if (ModoAudio || (_minimizada && _estado == EstadoGravacao.Parado))
         {
             _moldura.Esconder();
             return;
         }
         if (_moldura.Mostrar()) Activate(); // a primeira exibição ativa a moldura: o foco volta para a janela principal
+    }
+
+    private void AppWindow_Changed(AppWindow sender, AppWindowChangedEventArgs args)
+    {
+        var minimizada = sender.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized };
+        if (minimizada == _minimizada) return; // o Changed também dispara ao mover e redimensionar
+        _minimizada = minimizada;
+        AtualizarMoldura();
     }
 
     private void IniciarGravacaoTela()
@@ -88,8 +99,16 @@ public sealed partial class JanelaPrincipal
             TagSelecionada(cbxQualidade, 70));
 
         _caminhoAtual = NovoNomeArquivo(_config.PastaVideos, ".mp4");
+        ExcluirDaCaptura(true);
         _gravadorTela.Iniciar(opcoes, _caminhoAtual);
         _moldura?.DefinirGravando(true);
+    }
+
+    // A janela e a moldura ficam fora só da gravação de tela: parado, um print (Win+Shift+S etc.) as mostra.
+    private void ExcluirDaCaptura(bool excluir)
+    {
+        NativeMethods.SetWindowDisplayAffinity(_hwnd, excluir ? NativeMethods.WDA_EXCLUDEFROMCAPTURE : NativeMethods.WDA_NONE);
+        _moldura?.ExcluirDaCaptura(excluir);
     }
 
     private void btnTelaInteira_Click(object sender, RoutedEventArgs e)

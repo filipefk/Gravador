@@ -11,7 +11,7 @@ namespace Gravador;
 
 // Moldura flutuante que marca a área de gravação: verde e arrastável com a gravação parada, vermelha e fixa
 // durante a gravação. A janela tem exatamente o tamanho da área; o miolo é recortado pela região (SetWindowRgn),
-// então ali o clique chega ao programa de trás. WDA_EXCLUDEFROMCAPTURE a deixa fora do vídeo.
+// então ali o clique chega ao programa de trás. Durante a gravação, WDA_EXCLUDEFROMCAPTURE a deixa fora do vídeo.
 public sealed partial class JanelaMoldura : Window
 {
     // Em DIP, iguais aos tamanhos do XAML.
@@ -95,13 +95,15 @@ public sealed partial class JanelaMoldura : Window
             return false;
         }
         Activate();
-        NativeMethods.SetWindowDisplayAffinity(_hwnd, NativeMethods.WDA_EXCLUDEFROMCAPTURE);
         _exibida = true;
         Aplicar(forcarRegiao: true);
         return true;
     }
 
     public void Esconder() => AppWindow.Hide();
+
+    public void ExcluirDaCaptura(bool excluir) =>
+        NativeMethods.SetWindowDisplayAffinity(_hwnd, excluir ? NativeMethods.WDA_EXCLUDEFROMCAPTURE : NativeMethods.WDA_NONE);
 
     public void Fechar()
     {
