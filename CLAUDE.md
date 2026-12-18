@@ -4,7 +4,7 @@ App WinUI 3 (Windows App SDK 2, .NET 10, x64, não empacotado) que grava a tela 
 
 ## Estrutura
 - `Gravador/JanelaPrincipal.xaml(.cs)` — janela única (Mica + TitleBar), estado da gravação, timer de status, `Disparar(Task)`.
-  - `.Tela.cs` gravação de tela · `.Audio.cs` gravação de áudio · `.Atalhos.cs` F2/F3 globais (RegisterHotKey + SetWindowSubclass) · `.Dialogos.cs` ContentDialog, InfoBar, pickers.
+  - `.Tela.cs` gravação de tela · `.Audio.cs` gravação de áudio · `.Atalhos.cs` F2/F3 globais (RegisterHotKey + SetWindowSubclass) · `.Dialogos.cs` ContentDialog, InfoBar, pickers · `.Sobre.cs` diálogo "Sobre" (botão ao lado das abas, F1), no mesmo modelo do `D:\Fontes\MusicPlayer`.
 - `Gravador/JanelaMoldura.xaml(.cs)` — moldura flutuante (sempre no topo, sem borda) que marca a área na aba Tela: verde e arrastável parada, vermelha e fixa gravando. O miolo é recortado por `SetWindowRgn` (o clique atravessa); arrasto feito à mão com `GetCursorPos` + `AppWindow.MoveAndResize`; alças são `Controles/AlcaMoldura` (ProtectedCursor). Dispara `AreaAlterada` ao soltar.
 - `AreaGravacao` — pixels físicos da área de trabalho virtual (pode cruzar monitores), largura/altura pares; `Monitores.Validar` encaixa na união dos monitores.
 - `Gravador/Servicos/` — sem UI: `GravadorTela` (ScreenRecorderLib 7), `GravadorAudioSistema` (NAudio loopback + NAudio.Lame), `Monitores`, `DispositivosAudio`, `Configuracoes` (JSON em `%LocalAppData%\Gravador`), `Log`.

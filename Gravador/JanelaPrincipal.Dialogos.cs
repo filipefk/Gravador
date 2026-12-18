@@ -1,8 +1,8 @@
-using System.Diagnostics;
 using Gravador.Servicos;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.Storage.Pickers;
+using System.Diagnostics;
 
 namespace Gravador;
 

@@ -9,6 +9,9 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\Gravador.ico</ApplicationIcon>
     <Version>1.0.0</Version>
+    <Company>Filipe Kanitz</Company>
+    <Authors>Filipe Kanitz</Authors>
+    <Copyright>Copyright © Filipe Kanitz</Copyright>
 
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>

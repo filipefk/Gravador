@@ -223,4 +223,58 @@
   <data name="AtalhosEmUso" xml:space="preserve">
     <value>F2 ou F3 já está em uso por outro programa; use os botões para gravar, pausar e parar.</value>
   </data>
+  <data name="txbSobre.Text" xml:space="preserve">
+    <value>Sobre</value>
+  </data>
+  <data name="btnSobre.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sobre o Gravador (F1)</value>
+  </data>
+  <data name="btnSobre.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Sobre</value>
+  </data>
+  <data name="Sobre" xml:space="preserve">
+    <value>Sobre</value>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="SobreDescricao" xml:space="preserve">
+    <value>Gravador de tela (área selecionada, com microfone e som do computador opcionais) em MP4 e do áudio do computador em MP3.</value>
+  </data>
+  <data name="SobreSlogan" xml:space="preserve">
+    <value>Sem propaganda, sem coleta de dados e sem acesso a internet</value>
+  </data>
+  <data name="SobreVersao" xml:space="preserve">
+    <value>Versão</value>
+  </data>
+  <data name="SobreArquitetura" xml:space="preserve">
+    <value>Arquitetura</value>
+  </data>
+  <data name="SobreFormatos" xml:space="preserve">
+    <value>Formatos</value>
+  </data>
+  <data name="SobreFormatosValor" xml:space="preserve">
+    <value>MP4 (tela) · MP3 (áudio)</value>
+  </data>
+  <data name="SobreInstaladoEm" xml:space="preserve">
+    <value>Instalado em</value>
+  </data>
+  <data name="SobreDados" xml:space="preserve">
+    <value>Dados do usuário</value>
+  </data>
+  <data name="SobreCodigoFonte" xml:space="preserve">
+    <value>Código-fonte</value>
+  </data>
+  <data name="SobreDesconhecida" xml:space="preserve">
+    <value>desconhecida</value>
+  </data>
+  <data name="SobreCopiarInformacoes" xml:space="preserve">
+    <value>Copiar informações</value>
+  </data>
+  <data name="SobreCopiado" xml:space="preserve">
+    <value>Copiado</value>
+  </data>
+  <data name="SobreNaoFoiPossivelCopiar" xml:space="preserve">
+    <value>Não foi possível copiar</value>
+  </data>
 </root>

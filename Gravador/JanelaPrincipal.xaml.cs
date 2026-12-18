@@ -1,11 +1,11 @@
-using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
 using Gravador.Servicos;
 using Microsoft.UI;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using Windows.Graphics;
 
 namespace Gravador;

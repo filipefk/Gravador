@@ -47,6 +47,24 @@
             </SelectorBarItem>
         </SelectorBar>
 
+        <Button
+            x:Name="btnSobre"
+            x:Uid="btnSobre"
+            Grid.Row="1"
+            Margin="0,0,16,0"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Center"
+            KeyboardAcceleratorPlacementMode="Hidden"
+            Click="btnSobre_Click">
+            <Button.KeyboardAccelerators>
+                <KeyboardAccelerator Key="F1" />
+            </Button.KeyboardAccelerators>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <FontIcon Glyph="&#xE946;" FontSize="14" />
+                <TextBlock x:Uid="txbSobre" />
+            </StackPanel>
+        </Button>
+
         <InfoBar
             x:Name="ifbAviso"
             Grid.Row="2"
