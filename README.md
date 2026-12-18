@@ -2,6 +2,8 @@
 
 Gravador de tela e de áudio para Windows 10/11, feito em WinUI 3 (.NET 10).
 
+![Aba Tela, com a moldura verde marcando a área de gravação](docs/tela.png)
+
 ## Funções
 - **Tela** — grava em MP4 (H.264) a área marcada pela moldura, um monitor inteiro ou todas as telas num só vídeo. Opções: microfone (sim/não), som do computador (sim/não), cursor, quadros por segundo, qualidade e minimizar ao gravar.
 - **Áudio do computador** — grava em MP3 (128/192/320 kbps) tudo o que toca no alto-falante ou fone escolhido.
