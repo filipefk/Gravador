@@ -15,17 +15,21 @@ internal enum EstadoGravacao { Parado, Gravando, Pausado, Finalizando }
 [SuppressMessage("Design", "CA1001", Justification = "Window não é IDisposable: os gravadores são liberados no Closed.")]
 public sealed partial class JanelaPrincipal : Window
 {
+    private static readonly TimeSpan LimiteFinalizacao = TimeSpan.FromSeconds(20);
+
     private readonly DispatcherQueue _filaInterface;
     private readonly DispatcherQueueTimer _timerStatus;
     private readonly Configuracoes _config;
     private readonly GravadorTela _gravadorTela = new();
     private readonly GravadorAudioSistema _gravadorAudio = new();
     private readonly Stopwatch _cronometro = new();
+    private readonly Stopwatch _semProgresso = new(); // tempo desde a última mudança no tamanho do arquivo
     private readonly nint _hwnd;
 
     private EstadoGravacao _estado = EstadoGravacao.Parado;
     private bool _gravandoTela;
     private string? _caminhoAtual;
+    private long _tamanhoAtual;
     private string? _ultimoArquivo;
     private bool _fecharAoConcluir;
     private bool _fechamentoConfirmado;
@@ -152,6 +156,7 @@ public sealed partial class JanelaPrincipal : Window
         if (_estado is not (EstadoGravacao.Gravando or EstadoGravacao.Pausado)) return;
         _estado = EstadoGravacao.Finalizando;
         _cronometro.Stop();
+        _semProgresso.Restart();
         AtualizarEstado();
         if (_gravandoTela) _gravadorTela.Parar(); else _gravadorAudio.Parar();
     }
@@ -234,11 +239,24 @@ public sealed partial class JanelaPrincipal : Window
             try
             {
                 var info = new FileInfo(_caminhoAtual);
-                if (info.Exists) txbTamanho.Text = FormatarTamanho(info.Length);
+                if (info.Exists)
+                {
+                    txbTamanho.Text = FormatarTamanho(info.Length);
+                    if (info.Length != _tamanhoAtual) _semProgresso.Restart();
+                    _tamanhoAtual = info.Length;
+                }
             }
             catch (IOException)
             {
             }
+        }
+
+        // A biblioteca espera o codificador sem limite de tempo: sem isto o app ficaria preso em "Salvando…" e sem poder fechar.
+        if (_gravandoTela && _estado == EstadoGravacao.Finalizando && _semProgresso.Elapsed > LimiteFinalizacao)
+        {
+            Log.Gravar(new TimeoutException($"A ScreenRecorderLib não finalizou {_caminhoAtual} ({_tamanhoAtual} bytes)."));
+            _gravadorTela.Abandonar();
+            AoFalharGravacao(Textos.Obter("ErroFinalizacaoTravada"));
         }
     }
 

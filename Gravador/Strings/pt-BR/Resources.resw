@@ -175,6 +175,9 @@
   <data name="ErroIniciar" xml:space="preserve">
     <value>Não foi possível iniciar a gravação: {0}</value>
   </data>
+  <data name="ErroFinalizacaoTravada" xml:space="preserve">
+    <value>o codificador de vídeo parou de responder e o arquivo ficou incompleto. Se acontecer de novo, feche e abra o Gravador.</value>
+  </data>
   <data name="ErroGravacao" xml:space="preserve">
     <value>A gravação falhou: {0}</value>
   </data>

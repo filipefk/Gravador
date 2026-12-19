@@ -15,6 +15,9 @@ public sealed record OpcoesGravacaoTela(
 // Envolve a ScreenRecorderLib. Os eventos chegam numa thread da biblioteca: quem assina repassa para a UI.
 internal sealed class GravadorTela : IDisposable
 {
+    // Gravadores que travaram. Ficam referenciados para o finalizador não rodar: ele espera a tarefa nativa para sempre.
+    private static readonly List<Recorder> Abandonados = [];
+
     private Recorder? _gravador;
 
     public event Action<string>? Concluido;
@@ -70,8 +73,11 @@ internal sealed class GravadorTela : IDisposable
             {
                 Framerate = opcoes.Fps,
                 Quality = opcoes.Qualidade,
-                IsFixedFramerate = true,
-                IsHardwareEncodingEnabled = true,
+                // Com taxa fixa a biblioteca não informa o fps ao codificador, e pela CPU a gravação congela de 1 a 2 s várias vezes.
+                IsFixedFramerate = false,
+                // Pela CPU: o codificador da GPU pode parar de aceitar quadros no meio da gravação, e aí a biblioteca espera
+                // para sempre e o MP4 fica sem índice (ScreenRecorderLib, issue 374).
+                IsHardwareEncodingEnabled = false,
                 IsMp4FastStartEnabled = true,
                 Encoder = new H264VideoEncoder
                 {
@@ -83,10 +89,12 @@ internal sealed class GravadorTela : IDisposable
         };
 
         Directory.CreateDirectory(Path.GetDirectoryName(caminho)!);
-        _gravador = Recorder.CreateRecorder(configuracao);
-        _gravador.OnRecordingComplete += (_, e) => Concluido?.Invoke(e.FilePath);
-        _gravador.OnRecordingFailed += (_, e) => Falhou?.Invoke(e.Error);
-        _gravador.Record(caminho);
+        var gravador = Recorder.CreateRecorder(configuracao);
+        _gravador = gravador;
+        // Um gravador abandonado ainda pode concluir depois: o evento dele não pode encerrar a gravação seguinte.
+        gravador.OnRecordingComplete += (_, e) => { if (ReferenceEquals(_gravador, gravador)) Concluido?.Invoke(e.FilePath); };
+        gravador.OnRecordingFailed += (_, e) => { if (ReferenceEquals(_gravador, gravador)) Falhou?.Invoke(e.Error); };
+        gravador.Record(caminho);
     }
 
     public void Pausar() => _gravador?.Pause();
@@ -100,6 +108,14 @@ internal sealed class GravadorTela : IDisposable
     {
         if (_gravador is null) return;
         _gravador.Dispose();
+        _gravador = null;
+    }
+
+    // Para quando o Stop não conclui: o Dispose esperaria a tarefa travada e congelaria a thread de UI.
+    public void Abandonar()
+    {
+        if (_gravador is null) return;
+        Abandonados.Add(_gravador);
         _gravador = null;
     }
 
